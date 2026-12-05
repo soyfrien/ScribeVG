@@ -53,6 +53,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        FitToWorkArea();
+        SourceInitialized += (_, _) => FitToWorkArea();
         ConfigureInk();
         DrawBackgroundGrid();
         InitSentences();
@@ -68,6 +70,25 @@ public partial class MainWindow : Window
         }
         UpdateTodayPanel();
         Closed += (_, _) => SaveProgress();
+    }
+
+    /// <summary>
+    /// Keep the window on-screen: clamp size to the work area (and lower MinHeight/MinWidth
+    /// if a short display can't fit the preferred minimum), then center it there.
+    /// </summary>
+    private void FitToWorkArea()
+    {
+        var work = SystemParameters.WorkArea;
+        if (MinHeight > work.Height) MinHeight = work.Height;
+        if (MinWidth > work.Width) MinWidth = work.Width;
+
+        var height = Math.Clamp(Height, MinHeight, work.Height);
+        var width = Math.Clamp(Width, MinWidth, work.Width);
+        Height = height;
+        Width = width;
+
+        Left = work.Left + Math.Max(0, (work.Width - width) / 2);
+        Top = work.Top + Math.Max(0, (work.Height - height) / 2);
     }
 
     private static string? FindDataDir()
