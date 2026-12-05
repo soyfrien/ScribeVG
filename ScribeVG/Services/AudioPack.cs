@@ -8,7 +8,7 @@ namespace ScribeVG.Services;
 /// <summary>
 /// Emi Asano's sentence clips bundled with the app in <c>Data\audio.svpak</c>
 /// (built by <c>tools/build_audio_pack.py</c>). Clips are unscrambled into
-/// <see cref="AudioCache"/> on first play, because MediaPlayer needs a file.
+/// <see cref="AudioCache"/> on first play, because the media player needs a file.
 /// </summary>
 public sealed class AudioPack
 {

@@ -21,7 +21,7 @@ public partial class MainWindow
     private AudioPack? _pack;
     private CancellationTokenSource? _playCts;
     private CancellationTokenSource? _prefetchCts;
-    private readonly MediaPlayer _player = new();
+    private ClipPlayer? _player;
     private DateTime? _audioPlayingSince; // set while one of Emi's clips is playing
     private DateTime? _audioFetchingSince; // set while a clip is being unpacked
     private string? _sentenceKanji;
@@ -46,17 +46,18 @@ public partial class MainWindow
         _audio = new AudioLocator(_settings.AudioFolder);
         _cache = new AudioCache();
         _pack = AudioPack.TryOpen();
-        _player.MediaFailed += (_, e) =>
+        _player = new ClipPlayer(Dispatcher);
+        _player.Failed += (_, message) =>
         {
             _audioPlayingSince = null;
             _audioFetchingSince = null;
-            AudioStatusLabel.Text = $"Couldn't play that clip: {e.ErrorException?.Message}";
+            AudioStatusLabel.Text = message;
         };
-        _player.MediaEnded += (_, _) => _audioPlayingSince = null;
+        _player.Ended += (_, _) => _audioPlayingSince = null;
         Closed += (_, _) =>
         {
             CancelAudioFetches();
-            _player.Close();
+            _player?.Dispose();
         };
     }
 
@@ -257,13 +258,11 @@ public partial class MainWindow
 
     private void PlayClip(string? path, bool announceErrors)
     {
-        try { _player.Stop(); }
-        catch (Exception) { /* nothing was open */ }
-        if (path is null || !File.Exists(path)) return;
+        _player?.Stop();
+        if (path is null || !File.Exists(path) || _player is null) return;
         try
         {
-            _player.Open(new Uri(path, UriKind.Absolute));
-            _player.Play();
+            _player.Play(path);
             _audioPlayingSince = DateTime.UtcNow;
         }
         catch (Exception ex)
@@ -280,8 +279,7 @@ public partial class MainWindow
     {
         CancelPlayFetch();
         _audioFetchingSince = null;
-        try { _player.Stop(); }
-        catch (Exception) { /* nothing was open */ }
+        _player?.Stop();
         _audioPlayingSince = null;
     }
 
@@ -373,8 +371,7 @@ public partial class MainWindow
     private void ClearAudioCache_Click(object sender, RoutedEventArgs e)
     {
         StopSentenceAudio();
-        try { _player.Close(); }
-        catch (Exception) { /* nothing was open */ }
+        _player?.Close();
         try
         {
             _cache?.Clear();
