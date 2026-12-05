@@ -31,6 +31,7 @@ lists a higher version.
    | 2026-11-21 | 0.2.0.2 |
    | 2026-11-22 | 0.2.0.3 |
    | 2026-11-22 | 0.2.0.4 |
+   | 2026-12-04 | 0.2.0.5 |
 2. **Build on a Windows PC with Visual Studio** (ClickOnce can't be built with
    `dotnet publish` or on Linux). From a clean copy of the source (`git archive HEAD`):
 
