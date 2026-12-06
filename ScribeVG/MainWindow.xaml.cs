@@ -282,8 +282,8 @@ public partial class MainWindow : Window
         var weak = _planner.WeakestStrokeTypes();
         WeakLabel.Text = weak.Count == 0
             ? "Weak spots appear after a few strokes of each type."
-            : "Weakest strokes:\n" + string.Join("\n", weak.Select(w =>
-                $"{w.Key} {StrokeTypes.Name(w.Key)}: {w.Value.Average:F0} avg over {w.Value.Attempts}"));
+            : "Weakest: " + string.Join(" · ", weak.Take(3).Select(w =>
+                $"{w.Key} {StrokeTypes.Name(w.Key)} {w.Value.Average:F0}"));
     }
 
     private void ConfigureInk()

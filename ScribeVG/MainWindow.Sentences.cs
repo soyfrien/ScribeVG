@@ -106,17 +106,17 @@ public partial class MainWindow
 
     private UIElement SentenceRow(ExampleSentence sentence, string kanji)
     {
-        var grid = new Grid { Margin = new Thickness(0, 4, 0, 6) };
+        var grid = new Grid { Margin = new Thickness(0, 2, 0, 4) };
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
         var play = new Button
         {
             Content = "▶",
-            Width = 40,
-            Height = 40,
-            FontSize = 16,
-            Margin = new Thickness(0, 0, 10, 0),
+            Width = 32,
+            Height = 32,
+            FontSize = 14,
+            Margin = new Thickness(0, 0, 8, 0),
             VerticalAlignment = VerticalAlignment.Top,
             IsEnabled = sentence.HasAudio,
             ToolTip = sentence.HasAudio ? "Play Emi Asano's reading" : "No recording for this sentence",
@@ -127,7 +127,7 @@ public partial class MainWindow
         grid.Children.Add(play);
 
         var text = new StackPanel();
-        var japanese = new TextBlock { FontSize = 18, TextWrapping = TextWrapping.Wrap };
+        var japanese = new TextBlock { FontSize = 16, TextWrapping = TextWrapping.Wrap };
         foreach (var piece in SplitKeeping(sentence.Japanese, kanji))
         {
             japanese.Inlines.Add(piece == kanji
@@ -139,7 +139,7 @@ public partial class MainWindow
         {
             text.Children.Add(Secret(new TextBlock
             {
-                Text = sentence.Reading, FontSize = 13, Foreground = new SolidColorBrush(Color.FromRgb(0x66, 0x66, 0x66)),
+                Text = sentence.Reading, FontSize = 12, Foreground = new SolidColorBrush(Color.FromRgb(0x66, 0x66, 0x66)),
                 TextWrapping = TextWrapping.Wrap
             }));
         }
@@ -147,7 +147,7 @@ public partial class MainWindow
         {
             text.Children.Add(Secret(new TextBlock
             {
-                Text = sentence.English, FontSize = 14, FontStyle = FontStyles.Italic,
+                Text = sentence.English, FontSize = 13, FontStyle = FontStyles.Italic,
                 TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 1, 0, 0)
             }));
         }
